@@ -1,9 +1,13 @@
 Below is the list of frequently asked questions. Please read through these before creating a new issue.
 
-### Relay Strategy
+### Relayer Strategy
 The current version of 0x-launch-kit uses the [Open Orderbook Relayer Strategy](https://0x.org/wiki#Open-Orderbook). At a high level this strategy is like a bulletin board, where users create, and take orders and submit them directly to the blockchain. There is no automatic matching engine involved.
 
 There are alternative strategies that can be built ontop of 0x protocol, these will require modification to 0x-launch-kit. In the future we plan to also support the Coordinator strategy.
+
+
+### Minimum System Requirements
+The build phase of the containers is memory hungry and can consume up to 3GB of memory. The minimum system requirements should cater for this and offer a minimum of 4GB of memory for the build phase. Launch-kit has been successfully deployed on `t2.small` instances on AWS.
 
 ### Nginx Error / Website not loading
 The containers create an optimised production ready front end. This takes some time on the first build and is relatively resource intensive. During the build process Nginx may return an error (403) and the website will not be available. After the build is complete the website will be available as described.
