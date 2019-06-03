@@ -7,10 +7,10 @@ There are alternative strategies that can be built ontop of 0x protocol, these w
 
 
 ### Minimum System Requirements
-The build phase of the containers is memory hungry and can consume up to 3GB of memory. The minimum system requirements should cater for this and offer a minimum of 4GB of memory for the build phase. Launch-kit has been successfully deployed on `t2.small` instances on AWS.
+The build phase of the containers is memory hungry and can consume up to 3GB of memory. The minimum system requirements should cater for this and offer a minimum of 4GB of memory for the build phase. Launch-kit has been successfully built and deployed on `t2.medium` instances on AWS. Launch-kit is capable of running pre-built containers on `t2.small`.
 
 ### Nginx Error / Website not loading
-The containers create an optimised production ready front end. This takes some time on the first build and is relatively resource intensive. During the build process Nginx may return an error (403) and the website will not be available. After the build is complete the website will be available as described.
+The containers create an optimised production ready front end. This takes some time on the first build and is relatively resource intensive. During the build process Nginx may return an error (403) and the website will not be available. After the build is complete the website will be available as described. The output of the build process may be hidden by other logs, to ensure this is complete run `docker-compose logs -f frontend`.
 
 
 ### Adding a custom token
