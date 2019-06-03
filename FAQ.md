@@ -88,3 +88,20 @@ export const availableMarkets: CurrencyPair[] = [
     },
 ];
 ```
+
+### Development with Ganache
+Please follow the instructions [described here](https://hackmd.io/-rC79gYWRyG7h6M9jUf5qA) to develop on launch kit with ganache.
+
+## Deployment
+If you deployed launch kit with docker-compose or used the wizard you will need to tweak a few settings so the application is reachable. Ports 3001 (web) and 3000 (backend) need to be opened to the machine which is running the services. Some users might want to replace port 3001 for the web service to be on port 80.
+
+Also ensure your `docker-compose.yml` file references a publicly reachable endpoint. For example, 
+`http://localhost:3000/v2` (the backend) cannot be reached by the end user. Change to a reachable endpoint:
+
+```
+REACT_APP_RELAYER_URL: 'http://PUBLIC_IP_ADDRESS:3000/v2'
+```
+
+
+### AWS
+### DigitalOcean
