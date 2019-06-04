@@ -125,7 +125,7 @@ To deploy on AWS we are going to make use of Docker machine. This makes deployme
 
 [![asciicast](https://asciinema.org/a/auhibPEAp9Q30veu4BanYUeXX.svg)](https://asciinema.org/a/auhibPEAp9Q30veu4BanYUeXX)
 
-Create the Docker machine and open ports `3000` and `3001`
+Create the ec2 instance `test-launch-kit` using docker machine and open ports `3000` and `3001`. This will allocate a `t2.medium` ec2 instance and create a security group opening the required ports.
 ```
 docker-machine create --driver amazonec2 --amazonec2-instance-type t2.medium --amazonec2-open-port 3001 --amazonec2-open-port 3000 --amazonec2-security-group test-launch-kit-sg test-launch-kit
 ```
