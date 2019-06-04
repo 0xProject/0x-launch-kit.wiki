@@ -145,6 +145,7 @@ Edit the files replacing `localhost` with the public url of your docker-machine.
 Build the front end and start the containers.
 ```
 docker-compose up -d
+docker-compose logs -f frontend
 ```
 
 Once the front end container has completed building, the container will exit and your 0x Launch Kit will be ready!
