@@ -12,6 +12,23 @@ The build phase of the containers is memory hungry and can consume up to 4GB of 
 ### Nginx Error / Website not loading
 The containers create an optimised production ready front end. This takes some time on the first build and is relatively resource intensive. During the build process Nginx may return an error (403) and the website will not be available. After the build is complete the website will be available as described. The output of the build process may be hidden by other logs, to ensure this is complete run `docker-compose logs -f frontend`.
 
+### Getting test tokens
+0x have deployed some test tokens on the various public test networks. These tokens can be minted directly to your account. 
+
+To mint test ZRX, navigate to the links below for the particular network. Click "Connect to Web3" in the top right of the website. Click the mint section and enter "100000000000000000000". Click "Write" and follow the Metamask prompts. After your transaction is confirmed you will have 100 ZRX tokens.
+
+![mint-tokens](https://user-images.githubusercontent.com/27389/58869407-723cb480-86be-11e9-9119-21deddf975c1.gif)
+
+
+**Kovan**  
+ZRX: https://kovan.etherscan.io/dapp/0x2002d3812f58e35f0ea1ffbf80a75a38c32175fa#writeContract
+
+**Ropsten**  
+ZRX: https://ropsten.etherscan.io/dapp/0xff67881f8d12f372d91baae9752eb3631ff0ed00#writeContract
+
+**Rinkeby**  
+ZRX: https://rinkeby.etherscan.io/dapp/0x2727e688b8fd40b198cd5fe6e408e00494a06f07#writeContract
+
 
 ### Adding a custom token
 Currently adding a new custom token requires building the containers from scratch. To do so, you must clone the Front end and the backend repositories. 
