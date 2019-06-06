@@ -15,6 +15,13 @@ The containers create an optimised production ready front end. This takes some t
 ### Getting test tokens
 0x have deployed some test tokens on the various public test networks. These tokens can be minted directly to your account. 
 
+#### Mint via CodeSandbox
+Test tokens can be minted via the [0x CodeSandbox](https://codesandbox.io/s/github/0xproject/0x-codesandbox). Switch your Metamask to the correct network and navigate to the CodeSandbox and click the mint icon to mint directly to your wallet. 
+
+<img width="589" alt="Screen Shot 2019-06-06 at 6 42 48 pm" src="https://user-images.githubusercontent.com/27389/59050576-f348a700-888a-11e9-9d78-339a0a0460c4.png">
+
+
+#### Minting on Etherscan
 To mint test ZRX, navigate to the links below for the particular network. Click "Connect to Web3" in the top right of the website. Click the mint section and enter "100000000000000000000". Click "Write" and follow the Metamask prompts. After your transaction is confirmed you will have 100 ZRX tokens.
 
 ![mint-tokens](https://user-images.githubusercontent.com/27389/58869407-723cb480-86be-11e9-9119-21deddf975c1.gif)
