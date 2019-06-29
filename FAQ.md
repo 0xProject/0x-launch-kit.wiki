@@ -37,81 +37,8 @@ ZRX: https://ropsten.etherscan.io/dapp/0xff67881f8d12f372d91baae9752eb3631ff0ed0
 ZRX: https://rinkeby.etherscan.io/dapp/0x2727e688b8fd40b198cd5fe6e408e00494a06f07#writeContract
 
 
-### Adding a custom token
-Currently adding a new custom token requires building the containers from scratch. To do so, you must clone the Front end and the backend repositories. 
-
-For example, let's say we wish to add a new token called `DEKZ`.
-
-Firstly add the token symbol to the `types.ts` file:
-```typescript
-export enum TokenSymbol {
-    Weth = 'weth',
-    Zrx = 'zrx',
-    Dai = 'dai',
-    Mkr = 'mkr',
-    Rep = 'rep',
-    Dgd = 'dgd',
-    Mln = 'mln',
-    Dekz = 'dekz', // Note the usage of lowercase here
-}
-```
-
-Add to the list of Known tokens in the `tokens_meta_data.ts` file:
-```typescript
-export const KNOWN_TOKENS_META_DATA: TokenMetaData[] = [
-    {
-        decimals: 18,
-        symbol: TokenSymbol.Weth,
-        name: 'Wrapped Ether',
-        primaryColor: '#3333ff',
-        addresses: {
-            1: '0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2',
-            4: '0xc778417e063141139fce010982780140aa0cd5ab',
-            42: '0xd0a1e359811322d97991e03f863a0c30c2cf029c',
-            50: '0x0b1ba0af832d7c05fd64161e0db78e85978e8082',
-        },
-    },
-    {
-        decimals: 18,
-        symbol: TokenSymbol.Dekz,
-        name: 'Dekz',
-        primaryColor: '#E1AA3E',
-        addresses: {
-            1: 'MAINNET ADDRESS',
-            42: 'KOVAN ADDRESS',
-            50: 'GANACHE ADDRESS',
-        },
-    },
-...
-}
-```
-
-Add it to the available markets file `markets.ts`:
-
-```typescript
-export const availableMarkets: CurrencyPair[] = [
-    {
-        base: TokenSymbol.Dai,
-        quote: TokenSymbol.Weth,
-    },
-    {
-        base: TokenSymbol.Dai,
-        quote: TokenSymbol.Zrx,
-    },
-    {
-        base: TokenSymbol.Weth,
-        quote: TokenSymbol.Dai,
-    },
-    {
-        base: TokenSymbol.Dekz,
-        quote: TokenSymbol.Weth,
-    },
-    {
-        base: TokenSymbol.Dai,
-        quote: TokenSymbol.Dekz,
-    },
-];
-```
+### Adding a custom token and trading pair
+Please see the documentation on the [frontend config file](https://github.com/0xProject/0x-launch-kit-frontend/blob/development/CONFIG.md).
 
 ### Development with Ganache
 Please follow the instructions [described here](https://hackmd.io/-rC79gYWRyG7h6M9jUf5qA) to develop on launch kit with ganache.
