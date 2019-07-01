@@ -12,6 +12,19 @@ The build phase of the containers is memory hungry and can consume up to 4GB of 
 ### Adding a custom token and trading pair
 Please see the documentation on the [frontend config file](https://github.com/0xProject/0x-launch-kit-frontend/blob/development/CONFIG.md).
 
+### Persistent Backend
+If a user decides to keep using the Sqlite default database in the backend you may wish to persist this over docker restarts. To do this, add the following to your `docker-compose.yml` file. In the future you may want to move your database to something more persistent like Postgres.
+
+```
+backend:
+    ...
+    volumes:
+      - backend-database:/usr/app/src/db
+volumes:
+    ...
+    backend-database:
+```
+
 ### Nginx Error / Website not loading
 The containers create an optimised production ready front end. This takes some time on the first build and is relatively resource intensive. During the build process Nginx may return an error (403) and the website will not be available. After the build is complete the website will be available as described. The output of the build process may be hidden by other logs, to ensure this is complete run `docker-compose logs -f frontend`.
 
