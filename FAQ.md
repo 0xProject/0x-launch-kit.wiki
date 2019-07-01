@@ -15,7 +15,7 @@ Please see the documentation on the [frontend config file](https://github.com/0x
 ### Persistent Backend
 If a user decides to keep using the Sqlite default database in the backend you may wish to persist this over docker restarts. To do this, add the following to your `docker-compose.yml` file. In the future you may want to move your database to something more persistent like Postgres.
 
-```
+```yaml
 backend:
     ...
     volumes:
