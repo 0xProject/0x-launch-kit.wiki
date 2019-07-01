@@ -17,6 +17,7 @@ If a user decides to keep using the Sqlite default database in the backend you m
 
 ```yaml
 services:
+  ...
   backend:
     ...
     volumes:
