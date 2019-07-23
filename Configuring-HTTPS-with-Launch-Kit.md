@@ -49,6 +49,8 @@ services:
             - '--acme.httpChallenge.entryPoint=http'
             - '--acme.OnHostRule=true'
             - '--acme.onDemand=false'
+            # Note change this value to your email address so Let's Encrypt can notify you
+            # of any certificate experiations
             - '--acme.email=<EMAIL HERE>'
         ports:
             # Traefik will handle all incoming requests and route them to the correct container
