@@ -87,7 +87,7 @@ services:
         labels:
             # Tell Traefik to resolve backend.j.0xproject.com to this container
             # Note: you should change this value to your domain
-            - 'traefik.frontend.rule=Host:backend.frontend.j.0xproject.com'
+            - 'traefik.frontend.rule=Host:backend.j.0xproject.com'
             # Tell Traefik that this container listens on port 3000 
             - 'traefik.frontend.port=3000'
         networks:
