@@ -12,6 +12,27 @@ The build phase of the containers is memory hungry and can consume up to 4GB of 
 ### Adding a custom token and trading pair
 Please see the documentation on the [frontend config file](https://github.com/0xProject/0x-launch-kit-frontend/blob/development/CONFIG.md).
 
+### Setting config.json with docker containers
+If you're using docker containers the `config.json` file needs to be mounted into the `frontend` container during build time. For example, modify your `frontend` container to the following:
+
+```yaml
+services:
+  frontend:
+    image: 0xorg/launch-kit-frontend
+    environment:
+      REACT_APP_NETWORK_ID: 1
+      REACT_APP_DEFAULT_BASE_PATH: '/erc20'
+      REACT_APP_THEME_NAME: 'DARK_THEME'
+      REACT_APP_RELAYER_URL: 'http://localhost:3000/v2'
+    command: yarn build
+    volumes:
+        - frontend-assets:/app/build
+        # Mount in the custom config
+        - ./config.json:/app/src/config.json
+        # Mount in any custom icons into public assets
+        - ./custom_token.svg:/app/public/assets/icons/custom_token.svg
+```
+
 ### Persistent Backend
 If a user decides to keep using the Sqlite default database in the backend you may wish to persist this over docker restarts. To do this, add the following to your `docker-compose.yml` file. In the future you may want to move your database to something more persistent like Postgres.
 
