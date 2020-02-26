@@ -34,7 +34,7 @@ services:
 ```
 
 ### Persistent Backend
-If a user decides to keep using the Sqlite default database in the backend you may wish to persist this over docker restarts. To do this, add the following to your `docker-compose.yml` file. In the future you may want to move your database to something more persistent like Postgres.
+If you decide to keep using the Postgres database in docker provided in the backend you may wish to persist this over docker restarts. To do this, add the following to your `docker-compose.yml` file. In the future you may want to move your database to something more production-ready like AWS RDS.
 
 ```yaml
 services:
@@ -42,7 +42,7 @@ services:
   backend:
     ...
     volumes:
-      - backend-database:/usr/app/src/db
+       - ./postgres:/var/lib/postgresql/data
 volumes:
   ...
   backend-database:
@@ -76,7 +76,7 @@ ZRX: https://ropsten.etherscan.io/dapp/0xff67881f8d12f372d91baae9752eb3631ff0ed0
 ZRX: https://rinkeby.etherscan.io/dapp/0x2727e688b8fd40b198cd5fe6e408e00494a06f07#writeContract
 
 ### Development with Ganache
-Please follow the instructions [described here](https://hackmd.io/-rC79gYWRyG7h6M9jUf5qA) to develop on launch kit with ganache.
+Please follow the instructions [described here](https://github.com/0xProject/0x-api#developing-on-ganache) to run a 0x API backend on ganache. Then all you need to do is point the front-end to this backend to be running on ganache.
 
 ## Deployment
 If you deployed launch kit with docker-compose or used the wizard you will need to tweak a few settings so the application is reachable. Ports 3001 (web) and 3000 (backend) need to be opened to the machine which is running the services. Some users might want to replace port 3001 for the web service to be on port 80.
@@ -118,6 +118,3 @@ docker-compose logs -f frontend
 ```
 
 Once the front end container has completed building, the container will exit and your 0x Launch Kit will be ready!
-
-
-### DigitalOcean
